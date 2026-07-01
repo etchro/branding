@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Comprehensive live preview of the branding personal design system.">
+    <title>branding — design system preview</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+      /* Preview-only layout and forced state demonstrations. */
+      .preview-header {
+        display: grid;
+        gap: var(--space-unit);
+        margin-block-end: calc(var(--space-unit) * 2);
+      }
+
+      .preview-header > * {
+        margin-block-end: 0;
+      }
+
+      .preview-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--space-unit) * 0.5) var(--space-unit);
+        padding-block: var(--space-unit);
+        border-block: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+      }
+
+      .preview-nav a {
+        font-size: 0.9rem;
+      }
+
+      .preview-section {
+        display: grid;
+        gap: var(--space-unit);
+        margin-block-end: calc(var(--space-unit) * 2);
+        scroll-margin-block-start: var(--space-unit);
+      }
+
+      .preview-section > * {
+        margin-block: 0;
+      }
+
+      .preview-section > :last-child,
+      .preview-panel > :last-child {
+        margin-block-end: 0;
+      }
+
+      .preview-eyebrow,
+      .preview-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .preview-eyebrow {
+        color: var(--color-accent);
+      }
+
+      .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: var(--space-unit);
+      }
+
+      .preview-grid--wide {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      }
+
+      .preview-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-unit);
+      }
+
+      .preview-stack {
+        display: grid;
+        gap: var(--space-unit);
+      }
+
+      .preview-state {
+        display: grid;
+        gap: calc(var(--space-unit) * 0.5);
+        justify-items: start;
+      }
+
+      .preview-panel {
+        min-width: 0;
+        padding: clamp(var(--space-unit), 2.5vw, calc(var(--space-unit) * 1.5));
+        border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+        border-radius: var(--radius);
+      }
+
+      .preview-panel > :where(h3, h4) {
+        margin-block-end: calc(var(--space-unit) * 0.75);
+      }
+
+      .preview-field {
+        display: grid;
+        gap: calc(var(--space-unit) * 0.4);
+      }
+
+      .preview-field > :where(input, select, textarea) {
+        width: 100%;
+      }
+
+      .preview-choice {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--space-unit) * 0.5);
+      }
+
+      .preview-swatch {
+        display: grid;
+        min-height: 8rem;
+        align-content: end;
+        padding: var(--space-unit);
+        border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+        border-radius: var(--radius);
+        font-weight: 700;
+      }
+
+      .preview-swatch--bg {
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      .preview-swatch--text {
+        background: var(--color-text);
+        color: var(--color-bg);
+      }
+
+      .preview-swatch--accent {
+        background: var(--color-accent);
+        color: var(--color-bg);
+      }
+
+      .preview-swatch--primary {
+        background: var(--color-primary);
+        color: var(--color-bg);
+      }
+
+      .preview-token-list {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: calc(var(--space-unit) * 0.5) var(--space-unit);
+        margin: 0;
+      }
+
+      .preview-token-list dt {
+        font-weight: 700;
+      }
+
+      .preview-token-list dd {
+        margin: 0;
+      }
+
+      .preview-table-wrap {
+        overflow-x: auto;
+      }
+
+      .preview-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: start;
+      }
+
+      .preview-table :where(th, td) {
+        padding: calc(var(--space-unit) * 0.65);
+        border-block-end: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+        text-align: start;
+      }
+
+      .preview-table th {
+        font-weight: 700;
+      }
+
+      .preview-container {
+        width: min(100%, var(--max-width));
+        margin-inline: auto;
+        padding: calc(var(--space-unit) * 1.5);
+        border: 1px dashed color-mix(in srgb, var(--color-accent) 42%, transparent);
+        border-radius: var(--radius);
+      }
+
+      .preview-note {
+        padding: var(--space-unit);
+        border-inline-start: 0.25rem solid var(--color-accent);
+        background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+      }
+
+      button[data-preview-state="hover"] {
+        background: color-mix(in srgb, var(--color-primary) 90%, var(--color-text));
+        box-shadow: 0 0.25rem 0 var(--color-primary-shadow);
+        transform: translateY(-0.5px) scale(1.012);
+      }
+
+      button[data-preview-state="active"] {
+        box-shadow: 0 0.08rem 0 var(--color-primary-shadow);
+        transform: translateY(0.5px) scale(0.992);
+      }
+
+      a[data-preview-state="hover"] {
+        color: color-mix(in srgb, var(--color-accent) 78%, var(--color-text));
+        opacity: 0.78;
+        text-decoration-color: currentColor;
+      }
+
+      a[data-preview-state="active"] {
+        opacity: 0.62;
+      }
+
+      [data-preview-state="focus"] {
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 0 0 calc(var(--space-unit) * 0.2) color-mix(in srgb, var(--color-primary) 22%, transparent);
+        outline: none;
+      }
+
+      @media (max-width: 40rem) {
+        .preview-token-list {
+          grid-template-columns: 1fr;
+        }
+
+        .preview-token-list dd:not(:last-child) {
+          margin-block-end: calc(var(--space-unit) * 0.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="preview-header">
+      <p class="preview-eyebrow">Personal design system</p>
+      <h1>branding</h1>
+      <p>
+        A comprehensive, framework-free preview. It follows the device color scheme and uses
+        Figtree throughout. Hover a large section or follow a navigation link to see its opt-in response.
+      </p>
+      <nav class="preview-nav" aria-label="Preview sections">
+        <a href="#tokens">Tokens</a>
+        <a href="#typography">Typography</a>
+        <a href="#interactions">Interactions</a>
+        <a href="#forms">Forms</a>
+        <a href="#content">Content</a>
+        <a href="#data">Data and disclosure</a>
+        <a href="#layout">Layout</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="brand-section preview-section" id="tokens" aria-labelledby="tokens-heading">
+        <p class="preview-eyebrow">Foundation</p>
+        <h2 id="tokens-heading">Tokens</h2>
+        <div class="preview-grid">
+          <div class="preview-swatch preview-swatch--bg">--color-bg</div>
+          <div class="preview-swatch preview-swatch--text">--color-text</div>
+          <div class="preview-swatch preview-swatch--accent">--color-accent</div>
+          <div class="preview-swatch preview-swatch--primary">--color-primary</div>
+        </div>
+        <div class="preview-panel">
+          <dl class="preview-token-list">
+            <dt><code>--color-scheme</code></dt>
+            <dd>Native control theme; automatic unless explicitly forced</dd>
+            <dt><code>--font-body</code></dt>
+            <dd>Figtree for all text</dd>
+            <dt><code>--space-unit</code></dt>
+            <dd>Base spacing rhythm</dd>
+            <dt><code>--radius</code></dt>
+            <dd>Shared corner shape</dd>
+            <dt><code>--max-width</code></dt>
+            <dd>Maximum content measure</dd>
+            <dt><code>--dur</code> / <code>--ease</code></dt>
+            <dd>Shared interaction timing</dd>
+          </dl>
+        </div>
+        <p class="preview-note">
+          Theme defaults to the device setting. Add <code>data-theme="light"</code> or
+          <code>data-theme="dark"</code> to the root <code>&lt;html&gt;</code> element to force it;
+          remove the attribute to return to automatic mode.
+        </p>
+      </section>
+
+      <section class="brand-section preview-section" id="typography" aria-labelledby="typography-heading">
+        <p class="preview-eyebrow">Type system</p>
+        <h2 id="typography-heading">Typography</h2>
+        <div class="preview-grid preview-grid--wide">
+          <div class="preview-panel">
+            <h1>Heading level one</h1>
+            <h2>Heading level two</h2>
+            <h3>Heading level three</h3>
+            <h4>Heading level four</h4>
+            <h5>Heading level five</h5>
+            <h6>Heading level six</h6>
+          </div>
+          <div class="preview-panel">
+            <h3>Body and inline elements</h3>
+            <p>
+              Body copy uses Figtree everywhere while staying calm and readable. This sentence includes
+              <strong>strong importance</strong>, <em>emphasis</em>, <b>bold presentation</b>,
+              <i>alternate voice</i>, <u>underlining</u>, <s>outdated text</s>, and <small>small print</small>.
+            </p>
+            <p>
+              Use <code>var(--color-accent)</code> in CSS, press <kbd>⌘</kbd> + <kbd>R</kbd> to refresh,
+              and read an <abbr title="Cascading Style Sheets">CSS</abbr> abbreviation.
+            </p>
+            <p><mark>Marked text</mark> and H<sub>2</sub>O with x<sup>2</sup> round out the inline set.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="brand-section preview-section" id="interactions" aria-labelledby="interactions-heading">
+        <p class="preview-eyebrow">State and motion</p>
+        <h2 id="interactions-heading">Interactions</h2>
+        <div class="preview-grid preview-grid--wide">
+          <div class="preview-panel">
+            <h3>Buttons</h3>
+            <div class="preview-row">
+              <div class="preview-state">
+                <span class="preview-label">Default</span>
+                <button type="button">Continue</button>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Hover</span>
+                <button type="button" data-preview-state="hover">Continue</button>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Active</span>
+                <button type="button" data-preview-state="active">Continue</button>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Disabled</span>
+                <button type="button" disabled>Continue</button>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Link button</span>
+                <a class="brand-button" href="#forms">Open forms</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <h3>Links</h3>
+            <div class="preview-row">
+              <div class="preview-state">
+                <span class="preview-label">Default</span>
+                <a href="#content">Read the example</a>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Hover</span>
+                <a href="#content" data-preview-state="hover">Read the example</a>
+              </div>
+              <div class="preview-state">
+                <span class="preview-label">Active</span>
+                <a href="#content" data-preview-state="active">Read the example</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="preview-note">
+          Buttons expand from their center without changing layout. This entire section uses
+          <code>.brand-section</code>, so hover, keyboard focus within, and URL targeting activate its glow.
+        </p>
+      </section>
+
+      <section class="brand-section preview-section" id="forms" aria-labelledby="forms-heading">
+        <p class="preview-eyebrow">Controls</p>
+        <h2 id="forms-heading">Forms</h2>
+        <form class="preview-grid" action="#forms">
+          <fieldset class="preview-panel preview-stack">
+            <legend>Identity</legend>
+            <label class="preview-field">
+              <span>Name</span>
+              <input type="text" placeholder="Ada Lovelace">
+            </label>
+            <label class="preview-field">
+              <span>Email — focus state</span>
+              <input type="email" placeholder="ada@example.com" data-preview-state="focus">
+            </label>
+            <label class="preview-field">
+              <span>Website</span>
+              <input type="url" placeholder="https://example.com">
+            </label>
+            <label class="preview-field">
+              <span>Search</span>
+              <input type="search" placeholder="Search the system">
+            </label>
+          </fieldset>
+
+          <fieldset class="preview-panel preview-stack">
+            <legend>Preferences</legend>
+            <label class="preview-field">
+              <span>Topic</span>
+              <select>
+                <option>Design systems</option>
+                <option>Typography</option>
+                <option>Interaction</option>
+              </select>
+            </label>
+            <label class="preview-field">
+              <span>Quantity</span>
+              <input type="number" min="1" max="10" value="3">
+            </label>
+            <label class="preview-choice">
+              <input type="checkbox" checked>
+              <span>Send occasional updates</span>
+            </label>
+            <label class="preview-choice">
+              <input type="radio" name="density" checked>
+              <span>Comfortable density</span>
+            </label>
+            <label class="preview-choice">
+              <input type="radio" name="density">
+              <span>Compact density</span>
+            </label>
+            <label class="preview-field">
+              <span>Intensity</span>
+              <input type="range" min="0" max="100" value="45">
+            </label>
+          </fieldset>
+
+          <fieldset class="preview-panel preview-stack">
+            <legend>Textarea behavior</legend>
+            <label class="preview-field">
+              <span>Branded textarea</span>
+              <textarea class="brand-textarea" placeholder="This grows as you type…">The .brand-textarea class adds the visual treatment while field-sizing handles growth.</textarea>
+            </label>
+            <label class="preview-field">
+              <span>Branded textarea — focus state</span>
+              <textarea class="brand-textarea" data-preview-state="focus">Focused styling uses the shared accent and motion tokens.</textarea>
+            </label>
+            <label class="preview-field">
+              <span>Plain textarea — behavior only</span>
+              <textarea>This bare textarea auto-sizes but keeps the browser's visual style.</textarea>
+            </label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="brand-section preview-section" id="content" aria-labelledby="content-heading">
+        <p class="preview-eyebrow">Editorial content</p>
+        <h2 id="content-heading">Content</h2>
+        <div class="preview-grid">
+          <div class="preview-panel">
+            <h3>Unordered list</h3>
+            <ul>
+              <li>One source of truth</li>
+              <li>Framework-agnostic CSS</li>
+              <li>Small, consistent interactions</li>
+            </ul>
+          </div>
+          <div class="preview-panel">
+            <h3>Ordered list</h3>
+            <ol>
+              <li>Edit tokens</li>
+              <li>Preview locally</li>
+              <li>Push once</li>
+            </ol>
+          </div>
+          <div class="preview-panel">
+            <h3>Definition list</h3>
+            <dl>
+              <dt><strong>Token</strong></dt>
+              <dd>A reusable design decision.</dd>
+              <dt><strong>Component</strong></dt>
+              <dd>An opt-in branded pattern.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <blockquote>
+          Good defaults make consistency the path of least resistance, in light or dark mode.
+        </blockquote>
+
+        <pre><code>:root {
+  --color-scheme: light dark;
+}
+
+:root[data-theme="dark"] {
+  --color-scheme: dark;
+}</code></pre>
+
+        <hr>
+
+        <p>Content continues cleanly after a horizontal divider.</p>
+      </section>
+
+      <section class="brand-section preview-section" id="data" aria-labelledby="data-heading">
+        <p class="preview-eyebrow">Structured information</p>
+        <h2 id="data-heading">Data and disclosure</h2>
+        <div class="preview-grid preview-grid--wide">
+          <div class="preview-panel preview-table-wrap">
+            <table class="preview-table">
+              <caption>Token responsibilities</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Responsive</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--color-bg</code></td>
+                  <td>Page surface</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td><code>--font-body</code></td>
+                  <td>All text</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td><code>--dur</code></td>
+                  <td>Motion timing</td>
+                  <td>Reduced motion</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="preview-panel preview-stack">
+            <details open>
+              <summary>Why pure CSS?</summary>
+              <p>It keeps the package portable across frameworks and deployable through one stylesheet link.</p>
+            </details>
+            <details>
+              <summary>How does the section glow work?</summary>
+              <p>It is an opt-in class responding to hover, focus within, and URL target states.</p>
+            </details>
+            <label class="preview-field">
+              <span>Preview coverage</span>
+              <progress value="88" max="100">88%</progress>
+            </label>
+            <label class="preview-field">
+              <span>Motion intensity</span>
+              <meter min="0" max="10" low="3" high="8" optimum="5" value="4">4 out of 10</meter>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="brand-section preview-section" id="layout" aria-labelledby="layout-heading">
+        <p class="preview-eyebrow">Composition</p>
+        <h2 id="layout-heading">Layout</h2>
+        <div class="preview-container">
+          <h3>Max-width content container</h3>
+          <p>
+            This sample is capped by <code>var(--max-width)</code>. Its dashed edge makes the
+            constraint visible while testing token changes and responsive behavior.
+          </p>
+          <div class="preview-grid">
+            <article class="preview-panel">
+              <h4>Portable</h4>
+              <p>Works in React, Svelte, Astro, or plain HTML.</p>
+              <a href="#tokens">Review tokens</a>
+            </article>
+            <article class="preview-panel">
+              <h4>Centralized</h4>
+              <p>Edit once, purge the CDN, and update every site.</p>
+              <a href="#interactions">Review motion</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

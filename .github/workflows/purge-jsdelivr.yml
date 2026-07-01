@@ -1,0 +1,26 @@
+name: Purge jsDelivr
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-jsdelivr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge CSS files
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          for file in index.css tokens.css base.css components.css; do
+            curl --fail --silent --show-error \
+              "https://purge.jsdelivr.net/gh/${REPOSITORY}/${file}"
+          done

@@ -1,0 +1,271 @@
+/* Links */
+a {
+  color: var(--color-accent);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition:
+    color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    text-decoration-color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  a:not(.brand-button):hover {
+    color: color-mix(in srgb, var(--color-accent) 78%, var(--color-text));
+    opacity: 0.78;
+    text-decoration-color: currentColor;
+  }
+}
+
+a:not(.brand-button):active {
+  opacity: 0.62;
+}
+
+:where(a, button, .brand-button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Keyboard navigation */
+.brand-skip-link {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: var(--space-unit);
+  inset-inline-start: var(--space-unit);
+  padding: calc(var(--space-unit) * 0.6) calc(var(--space-unit) * 0.8);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 650;
+  text-decoration: none;
+  transform: translateY(calc(-100% - (var(--space-unit) * 2)));
+  transition: transform var(--dur) var(--ease);
+}
+
+.brand-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Buttons */
+button,
+.brand-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--space-unit) * 2.75);
+  padding: calc(var(--space-unit) * 0.55) var(--space-unit);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 75%, var(--color-text));
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  box-shadow: 0 0.2rem 0 var(--color-primary-shadow);
+  color: var(--color-bg);
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  transform: translateY(0) scale(1);
+  transform-origin: center;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  :where(button, .brand-button):not(:disabled):hover {
+    background: color-mix(in srgb, var(--color-primary) 90%, var(--color-text));
+    box-shadow: 0 0.25rem 0 var(--color-primary-shadow);
+    color: var(--color-bg);
+    transform: translateY(-0.5px) scale(1.012);
+  }
+}
+
+:where(button, .brand-button):not(:disabled):active {
+  box-shadow: 0 0.08rem 0 var(--color-primary-shadow);
+  transform: translateY(0.5px) scale(0.992);
+}
+
+:where(button, .brand-button):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Text inputs and selects */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select) {
+  min-height: calc(var(--space-unit) * 2.75);
+  padding: calc(var(--space-unit) * 0.6) calc(var(--space-unit) * 0.75);
+  border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select):focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 calc(var(--space-unit) * 0.2) color-mix(in srgb, var(--color-primary) 22%, transparent);
+  outline: none;
+}
+
+.brand-field-message {
+  display: block;
+  margin-block-start: calc(var(--space-unit) * 0.35);
+  color: color-mix(in srgb, var(--color-text) 76%, transparent);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select):hover {
+    border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-text));
+  }
+}
+
+/* Status and loading patterns */
+.brand-status {
+  display: grid;
+  gap: calc(var(--space-unit) * 0.35);
+  padding: var(--space-unit) calc(var(--space-unit) * 1.1) calc(var(--space-unit) * 1.15);
+  border-inline-start: 0.2rem solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 4%, var(--color-bg));
+}
+
+.brand-status > * {
+  margin-block: 0;
+}
+
+.brand-status > :first-child {
+  font-weight: 650;
+}
+
+.brand-status[data-status="error"] {
+  border-color: var(--color-primary);
+}
+
+.brand-skeleton {
+  display: block;
+  min-height: 1lh;
+  border-radius: calc(var(--radius) * 0.5);
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-text) 7%, transparent) 20%,
+      color-mix(in srgb, var(--color-text) 13%, transparent) 36%,
+      color-mix(in srgb, var(--color-text) 7%, transparent) 52%
+    );
+  background-size: 220% 100%;
+  color: transparent;
+  user-select: none;
+  animation: brand-skeleton-shift 1.4s var(--ease) infinite;
+}
+
+.brand-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+@keyframes brand-skeleton-shift {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+/* Every textarea gets progressive-enhancement auto-sizing behavior. */
+textarea {
+  field-sizing: content;
+  min-height: 3.5lh;
+  max-height: 20lh;
+  overflow-y: auto;
+  resize: none;
+}
+
+/* Add this class when the textarea should carry the brand styling. */
+.brand-textarea {
+  width: 100%;
+  padding: calc(var(--space-unit) * 0.75);
+  border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  line-height: 1.5;
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.brand-textarea:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 calc(var(--space-unit) * 0.2) color-mix(in srgb, var(--color-primary) 22%, transparent);
+  outline: none;
+}
+
+@media (hover: hover) {
+  .brand-textarea:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-text));
+  }
+}
+
+:where(input, select, .brand-textarea)[aria-invalid="true"] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/*
+ * Optional large-section response.
+ * Remove this block and the .brand-section classes to revert the effect.
+ */
+.brand-section {
+  padding: clamp(var(--space-unit), 3vw, calc(var(--space-unit) * 2));
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: calc(var(--radius) * 1.5);
+  background: color-mix(in srgb, var(--color-accent) 2%, var(--color-bg));
+  box-shadow: 0 0 0 transparent;
+  transform: translateY(0);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.brand-section:is(:target, :focus-within) {
+  border-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 3%, var(--color-bg));
+  box-shadow: 0 0 calc(var(--space-unit) * 3) color-mix(in srgb, var(--color-accent) 5%, transparent);
+  transform: translateY(-0.25px);
+}
+
+@media (hover: hover) {
+  .brand-section:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 3%, var(--color-bg));
+    box-shadow: 0 0 calc(var(--space-unit) * 3) color-mix(in srgb, var(--color-accent) 5%, transparent);
+    transform: translateY(-0.25px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, .brand-button, input, select, .brand-textarea, .brand-section, .brand-skip-link) {
+    transition-duration: 0.01ms;
+  }
+
+  .brand-section:is(:hover, :target, :focus-within) {
+    transform: none;
+  }
+
+  .brand-skeleton {
+    animation: none;
+  }
+}
