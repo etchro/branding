@@ -10,15 +10,20 @@ a {
     text-decoration-color var(--dur) var(--ease);
 }
 
+/* State rules are kept at 0-1-0 specificity (extra qualifiers wrapped in
+   :where()) so a service's single-class rule in a later sheet overrides any
+   state, while unstyled elements keep the full branded behavior. Before this,
+   hover rules outranked consumer classes — e.g. scrapbook's full-screen
+   lightbox backdrop <button> repainted with the primary hover mix. */
 @media (hover: hover) {
-  a:not(.brand-button):hover {
+  :where(a:not(.brand-button)):hover {
     color: color-mix(in srgb, var(--color-accent) 78%, var(--color-text));
     opacity: 0.78;
     text-decoration-color: currentColor;
   }
 }
 
-a:not(.brand-button):active {
+:where(a:not(.brand-button)):active {
   opacity: 0.62;
 }
 
@@ -74,8 +79,10 @@ button,
     transform var(--dur) var(--ease);
 }
 
+/* Same 0-1-0 state contract as links: :not(:disabled) sits inside :where()
+   so these never outrank a consumer's class rule. */
 @media (hover: hover) {
-  :where(button, .brand-button):not(:disabled):hover {
+  :where(button:not(:disabled), .brand-button:not(:disabled)):hover {
     background: color-mix(in srgb, var(--color-primary) 90%, var(--color-text));
     box-shadow: 0 0.25rem 0 var(--color-primary-shadow);
     color: var(--color-bg);
@@ -83,7 +90,7 @@ button,
   }
 }
 
-:where(button, .brand-button):not(:disabled):active {
+:where(button:not(:disabled), .brand-button:not(:disabled)):active {
   box-shadow: 0 0.08rem 0 var(--color-primary-shadow);
   transform: translateY(0.5px) scale(0.992);
 }

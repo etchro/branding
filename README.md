@@ -75,3 +75,4 @@ The color tokens use `light-dark()`. Light mode uses charcoal accents and black 
 - Use `transform` and `opacity` for movement, and honor `prefers-reduced-motion`.
 - Keep integrations framework-agnostic and avoid JavaScript replacements for behavior already supplied by the package.
 - Prefer low-specificity project overrides loaded after `index.css` when a local exception is necessary.
+- Specificity contract: every state rule (hover, active, disabled) in this package is capped at 0-1-0 via `:where()`. A single-class rule in a project sheet loaded after `index.css` therefore overrides any branded state per-property — no `!important` or state-by-state pinning needed to opt a custom control out of the raised-button treatment.
